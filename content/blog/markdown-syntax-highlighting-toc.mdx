@@ -1,0 +1,102 @@
+---
+title: Markdown, Syntax Highlighting and a Table of Contents
+description: A demo post showing off markdown rendering, code block syntax highlighting, and an on-page table of contents.
+image: /images/blog/blog-post-1.jpg
+date: "2023-05-01"
+authors:
+  - shadcn
+---
+
+This post exists to show off three things a good blog page should do well:
+render **markdown** beautifully, highlight **code blocks** with proper syntax
+highlighting, and generate an on-page **table of contents** from the headings.
+
+Scroll down and, on wide screens, watch the "On This Page" navigation on the
+right highlight the section you're currently reading.
+
+## Markdown rendering
+
+Markdown is rendered through [Contentlayer](https://contentlayer.dev) and
+`@tailwindcss/typography`, so all the usual elements just work.
+
+You get **bold text**, _italics_, `inline code`, and
+[links](https://nextjs.org). Blockquotes look like this:
+
+> The best way to predict the future is to invent it. Typography should get out
+> of the way and let the content speak for itself.
+
+Lists render cleanly too:
+
+1. Ordered lists keep their numbers.
+2. Nested content stays aligned.
+3. Everything inherits the prose styles.
+
+- Unordered lists get tidy bullets.
+- Spacing between items feels natural.
+- Long items wrap without breaking the layout.
+
+### Tables
+
+GitHub Flavored Markdown is enabled via `remark-gfm`, so tables work out of the
+box:
+
+| Feature             | Powered by         | Status |
+| ------------------- | ------------------ | ------ |
+| Markdown            | Contentlayer + MDX | ✅     |
+| Syntax highlighting | rehype-pretty-code | ✅     |
+| Table of contents   | mdast-util-toc     | ✅     |
+
+## Syntax highlighting
+
+Code blocks are highlighted at build time with
+[`rehype-pretty-code`](https://rehype-pretty-code.netlify.app) using the Shiki
+`github-dark` theme. Here is some TypeScript:
+
+```ts
+type Post = {
+  title: string
+  published: boolean
+}
+
+function publishedTitles(posts: Post[]): string[] {
+  return posts.filter((post) => post.published).map((post) => post.title)
+}
+```
+
+A React component renders just as nicely:
+
+```tsx
+export function Greeting({ name }: { name: string }) {
+  return <h1 className="text-2xl font-bold">Hello, {name}!</h1>
+}
+```
+
+And a quick shell snippet to run the project locally:
+
+```bash
+pnpm install
+pnpm dev
+```
+
+## Table of contents
+
+Every `##` and `###` heading in this document is collected into the table of
+contents. The heading you are viewing is highlighted as you scroll, thanks to an
+`IntersectionObserver` watching each section.
+
+### How it works
+
+The raw markdown body is passed through `getTableOfContents`, which walks the
+heading tree with `mdast-util-toc` and returns a nested structure the
+`DashboardTableOfContents` component renders.
+
+### Why it matters
+
+Long-form posts are much easier to navigate when readers can jump straight to
+the section they care about, and it makes the whole page feel more like proper
+documentation.
+
+## Wrapping up
+
+That's markdown rendering, syntax highlighting, and a table of contents all on a
+single blog page. Use this post as a reference when writing your own.
